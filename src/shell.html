@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>APEX 67 • Гонки</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23ff4325'/%3E%3Ctext x='3' y='30' font-family='Arial' font-weight='900' font-style='italic' font-size='29' fill='white'%3E67%3C/text%3E%3C/svg%3E">
+<!--style-->
+</head>
+<body>
+<div id="meter" title="F3 • Скрыть показатели"></div>
+<div id="poster"></div>
+<canvas id="view" hidden></canvas>
+<div id="menu">
+ <header>
+  <div class="logo"><svg viewBox="0 0 61 38" fill="currentColor"><path d="M0 36 20 2h10L10 36zm16 0L36 2h10L26 36zm16 0L52 2h8L42 36z"/></svg>APEX<i>67</i></div>
+  <nav>
+   <button data-tab="race" class="selected"><i data-icon="flag"></i>Заезд</button>
+   <button id="online"><i data-icon="bots"></i>По сети</button>
+   <button data-tab="garage"><i data-icon="car"></i>Гараж</button>
+   <button data-tab="scores"><i data-icon="cup"></i>Рекорды</button>
+  </nav>
+  <div class="tools">
+   <button id="wallet" title="Кредиты • Открыть гараж"></button>
+   <button id="sound" title="Звук (M)"></button>
+   <button id="prefs" title="Настройки и управление"><i data-icon="gear"></i></button>
+   <button id="fullscreen" title="Полный экран (F)"><i data-icon="full"></i></button>
+  </div>
+ </header>
+ <main id="race">
+  <article>
+   <div class="eyebrow"><em></em><span id="stage"></span><span class="muted">/ 06</span></div>
+   <h1 id="track"></h1>
+   <div class="stats"><span><i data-icon="road"></i><b id="length"></b></span><span><i data-icon="lap"></i>2 круга</span><span><i data-icon="bots"></i>5 ботов</span></div>
+   <div class="caption">Сложность ботов</div>
+   <div class="choice" id="difficulty"><button>Лёгкая</button><button>Средняя</button><button>Сложная</button></div>
+   <button class="primary" id="play"><i data-icon="flag"></i>Начать гонку <i data-icon="fast"></i></button>
+  </article>
+  <div id="turntable"></div>
+  <div id="shots"><button id="currentCar" title="Открыть гараж"></button><span></span><i data-icon="move"></i> Осмотр мышью <div id="angles"><button title="Передний ракурс" class="selected"></button><button title="Профиль"></button><button title="Задний ракурс"></button></div><button id="autoView" title="Остановить камеру"><i data-icon="pause"></i></button></div>
+  <div class="tracks"><div class="rowLabel">Выбор трассы<div></div><kbd>←</kbd><kbd>→</kbd></div><div class="grid" id="levels"></div></div>
+ </main>
+ <main id="garage" hidden>
+  <div id="garageTools"><button class="secondary" id="admin">Админ ∞</button><button class="secondary" id="inside">Салон 3D</button></div>
+  <article>
+   <div class="eyebrow"><em></em>Гараж <span id="carNo"></span></div><h1 id="carName"></h1>
+   <div id="specs"></div>
+   <button class="primary" id="upgrade">Тюнинг <i data-icon="fast"></i></button>
+   <button class="secondary" id="choose">К заезду</button>
+  </article>
+  <div class="tracks"><div class="rowLabel">Выбор автомобиля<div></div><i data-icon="move"></i> Вращайте мышью</div><div id="cars" class="grid"></div></div>
+  <div id="shop" hidden>
+   <div id="partPanel">
+    <button id="leaveShop">←　ГАРАЖ</button>
+    <h2 id="shopName"></h2>
+    <div class="choice" id="categories"><button>Стайлинг</button><button>Механика</button></div>
+    <div id="partList"></div>
+   </div>
+   <aside id="partBar"><div id="partInfo"></div><div id="options"></div><div id="buyLine"><span id="partDetails"></span><button class="primary" id="buy"></button></div></aside>
+  </div>
+  <div id="lookTip" hidden>Тяните мышью, чтобы осмотреться　 •　 Esc　Назад</div>
+ </main>
+ <main id="scores" hidden>
+  <div class="eyebrow"><em></em><span id="recordTitle">Лучшее время заезда</span></div><h1>Рекорды</h1>
+  <div id="board"></div>
+  <button class="secondary" id="back">Назад</button>　<button class="secondary" id="rankMode"></button>
+ </main>
+</div>
+<div id="hud" hidden>
+ <div id="streaks"></div><div id="flash"></div>
+ <div id="ranking"><div><strong id="pos"></strong><small id="field"> / 6</small></div><label>Позиция</label></div>
+ <div id="raceInfo"><div id="lap"></div><div id="time"></div></div>
+ <div id="raceTop"><span id="cameraName"></span><button id="pause" title="Пауза (Esc)"><i data-icon="pause"></i></button></div>
+ <div id="count"></div><div id="message"></div>
+ <div id="skills"><b id="xp"></b><span id="gain"></span><div id="timerBar"></div></div>
+ <div id="rivals"></div><div id="guide"></div>
+ <canvas id="map" width="460" height="330"></canvas>
+ <div id="equip"></div><div id="tips"></div>
+ <div id="dash"><div class="speed"><span id="kmh"></span><div><b id="gear"></b><br>КМ/Ч</div></div>
+ <div class="gauge"><i data-icon="bolt"></i><div id="nitro"><div></div></div></div></div>
+</div>
+<div id="overlay" hidden><section id="panel"></section></div>
+<div id="loading" hidden><div class="logo">APEX<i>67</i></div><span>Подготовка трассы</span></div>
+<!--scripts-->
+</body></html>

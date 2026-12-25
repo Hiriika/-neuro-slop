@@ -1,0 +1,47 @@
+#menu:not(.showroom):not(.records):before{background:linear-gradient(90deg,#050914eb,#080a15aa 19%,transparent 48%),linear-gradient(0deg,#060914 4%,#090a12db 20%,transparent 41%,transparent 72%,#050812de)}
+header{height:9.8vh}
+nav{gap:1.04rem;left:48%}
+nav button{font-size:.98rem;white-space:nowrap}
+#race article{top:40%;z-index:1}
+#race .caption{margin-top:2rem;color:#dddde6}
+#race .caption,#race .eyebrow,.rowLabel{font-family:Russo;font-weight:400}
+#track{font-size:5.7rem;margin:.75rem 0}
+#track.long{font-size:3.47rem}#track.medium{font-size:4.7rem}
+#race .stats{font-size:1.06rem}
+#race .stats i{color:#ff7148}
+#race .tracks{bottom:5.3vh}
+#race .card{height:min(7.7vw,13.3vh)}
+#race .land{filter:brightness(.84);background-position:50% 46%}
+#race .card:hover .land,#race .card.selected .land{filter:saturate(1.14) brightness(1.05)}
+#race .card.selected{box-shadow:inset 0 0 0 .2rem #ff5b33,0 .4rem 1.8rem #ff4d1f24}
+#turntable{position:absolute;inset:10% 0 27% 31%;cursor:grab}
+#turntable:active{cursor:grabbing}
+#shots{position:absolute;bottom:29%;right:var(--edge);display:flex;align-items:center;gap:.63rem;color:#e5e6ee;font-size:1rem;text-shadow:0 1px 5px #000}
+#shots>span{width:1px;height:1.24rem;background:#fff6;margin-right:.65rem}
+#currentCar{font-size:1.15rem;color:#fff}
+#angles{display:flex;gap:.2rem;margin:0 .28rem 0 .68rem}
+#angles button{width:2.33rem;padding:.8rem .12rem}
+#angles button:after{content:'';display:block;height:.23rem;background:#ffffff75;border-radius:.2rem}
+#angles button:hover:after{background:white}
+#angles button.selected:after{background:var(--accent);box-shadow:0 0 1rem #ff4711}
+#autoView{width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;border:1px solid #fff6;font-size:.81rem}
+#autoView:hover{background:#ffffff33}
+#cars{grid-template-columns:repeat(6,1fr)}
+.carTile{font-size:1.13rem;gap:.78rem;padding:.96rem}
+.carTile em{width:1.45rem}
+.carTile small{font-size:.78rem;letter-spacing:.04em}
+#meter{position:fixed;left:1vw;bottom:.6vh;z-index:4;display:flex;gap:.43em;align-items:center;background:#090e18cd;border:1px solid #ffffff26;border-radius:.34rem;color:#c5cfdb;padding:.28em .68em;font:600 clamp(10px,.87rem,17px) Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#meter i{height:.8em;width:1px;background:#fff3;margin:0 .35em}
+#meter b{color:#73f7d1}#meter strong{color:white}#meter small{letter-spacing:.1em;color:#a6bbd1;margin-left:.35em}
+#gridList{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:1.55rem 0}
+#gridList span{padding:1rem .75rem;border-radius:.5rem;border:1px solid #fff3;font-size:1.02rem;color:#aaaec4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gridList .found{background:#12363a;color:#90ffe4;border-color:#42f2c055}
+.netlabel{display:block;color:#ced1db;font-size:1rem;margin-top:.9rem}
+.netlabel input{display:block;width:100%;margin-top:.34rem;background:#0e101c;color:#fff;padding:.86rem 1rem;font:1.12rem "Segoe UI";border-radius:.5rem;border:1px solid #ffffff36;outline:none}
+.netlabel input:focus{border-color:var(--accent)}
+.networkNote{font-size:1.03rem;color:#c2c7d9;line-height:1.45;margin:1.1rem 0}
+.networkNote b{color:white}#netError{color:#ff8964}
+#rivals{white-space:pre;top:15.5vh;left:3.4vw;font:1rem Russo;line-height:1.75;color:#8effeb}
+#rivals b{color:white}
+@media(max-aspect-ratio:4/3){nav{gap:.15rem}nav button{padding:0 .53rem}#race .tracks{bottom:6vh}#shots{bottom:27%}}
+@media(max-aspect-ratio:1/1){#cars{grid-template-columns:repeat(3,1fr)}#race .card{height:12vw}#race .tracks{bottom:5vh}#shots{bottom:32%}#race article{top:40%}#turntable{bottom:33%}#wallet{display:none}}
